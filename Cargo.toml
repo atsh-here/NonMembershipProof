@@ -1,0 +1,33 @@
+[package]
+name = "dual_curve_non_membership"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pairing = "0.23"
+blstrs = "0.7"
+bulletproofs = "4.0.0"
+curve25519-dalek-ng = "4.1.1"
+rand = "0.8"
+rand_core = "0.6"
+sha2 = "0.10"
+num-bigint = "0.4"
+group = "0.13"
+ff = "0.13"
+merlin = "3.0"
+rayon = "1.8"
+leb128 = "0.2.5"
+thiserror = "1.0.50"
+subtle = "2.4" 
+
+# FIX: Add the server feature gate
+[dependencies.spiral-rs]
+version = "0.2.0"
+features = ["server"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
